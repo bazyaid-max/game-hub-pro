@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>🎮 Game Hub Pro</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      background: linear-gradient(135deg, #0f0f0f, #1f1f2e);
+      color: white;
+      text-align: center;
+    }
+
+    header {
+      padding: 20px;
+      background: #111;
+      box-shadow: 0 0 10px #000;
+    }
+
+    h1 {
+      margin: 0;
+      color: #00ffd5;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: #222;
+      padding: 20px;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      background: #333;
+    }
+
+    button {
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #00ffd5;
+      font-weight: bold;
+    }
+
+    .result {
+      margin-top: 10px;
+      color: #00ffd5;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎮 Game Hub Pro</h1>
+  <p>أقوى صفحة ألعاب بسيطة من صنعك 😎</p>
+</header>
+
+<div class="container">
+
+  <!-- لعبة 1 -->
+  <div class="card">
+    <h2>🎯 تخمين الرقم</h2>
+    <button onclick="guessGame()">ابدأ</button>
+    <p id="g1" class="result"></p>
+  </div>
+
+  <!-- لعبة 2 -->
+  <div class="card">
+    <h2>😂 الحظ</h2>
+    <button onclick="luckGame()">جرب حظك</button>
+    <p id="g2" class="result"></p>
+  </div>
+
+  <!-- لعبة 3 -->
+  <div class="card">
+    <h2>⚡ سرعة رد الفعل</h2>
+    <button onclick="reactionGame()">ابدأ</button>
+    <p id="g3" class="result"></p>
+  </div>
+
+</div>
+
+<script>
+
+// 🎯 تخمين الرقم
+function guessGame() {
+  let number = Math.floor(Math.random() * 10) + 1;
+  let guess = prompt("خمن رقم من 1 إلى 10");
+
+  if (Number(guess) === number) {
+    document.getElementById("g1").innerText = "🔥 صح!";
+  } else {
+    document.getElementById("g1").innerText = "❌ غلط، الرقم " + number;
+  }
+}
+
+// 😂 الحظ
+function luckGame() {
+  let msgs = [
+    "🔥 يومك أسطوري!",
+    "😎 أنت محظوظ",
+    "💰 ممكن تربح قريب",
+    "😢 حاول مرة ثانية"
+  ];
+
+  let r = Math.floor(Math.random() * msgs.length);
+  document.getElementById("g2").innerText = msgs[r];
+}
+
+// ⚡ رد الفعل
+function reactionGame() {
+  document.getElementById("g3").innerText = "انتظر...";
+
+  setTimeout(() => {
+    let start = Date.now();
+    alert("اضغط OK بسرعة!");
+    let time = Date.now() - start;
+
+    document.getElementById("g3").innerText = "⚡ وقتك: " + time + "ms";
+  }, 2000);
+}
+
+</script>
+
+</body>
+</html>
